@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8f6">
+    <title>Team Availability Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Team Availability Tracker home">
+                <span class="brand-mark" aria-hidden="true">T</span>
+                <span>team<span class="brand-light">space</span></span>
+            </a>
+            <span class="topbar-label"><span class="live-dot"></span> TEAM OVERVIEW</span>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">PEOPLE &amp; CULTURE</p>
+                <h1>Team Availability<br><span>Tracker</span></h1>
+                <p class="hero-copy">A clear view of who's around and ready to collaborate.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="hero-symbol">✳</div>
+                <span class="spark spark-one">✦</span>
+                <span class="spark spark-two">·</span>
+            </div>
+        </section>
+
+        <section class="summary-grid" aria-label="Team summary">
+            <article class="summary-card total-card">
+                <div class="summary-top"><span class="summary-icon total-icon">⌘</span><span class="summary-caption">TEAM SIZE</span></div>
+                <p class="summary-number" id="total-count">—</p>
+                <p class="summary-label">Total Members</p>
+            </article>
+            <article class="summary-card available-card">
+                <div class="summary-top"><span class="summary-icon available-icon">✓</span><span class="summary-caption">READY TO GO</span></div>
+                <p class="summary-number" id="available-count">—</p>
+                <p class="summary-label">Available Members</p>
+            </article>
+            <article class="summary-card unavailable-card">
+                <div class="summary-top"><span class="summary-icon unavailable-icon">◷</span><span class="summary-caption">CURRENTLY AWAY</span></div>
+                <p class="summary-number" id="unavailable-count">—</p>
+                <p class="summary-label">Unavailable Members</p>
+            </article>
+        </section>
+
+        <section class="team-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR PEOPLE</p>
+                    <h2>Team members</h2>
+                    <p class="section-copy">Update each person's status as it changes.</p>
+                </div>
+                <span class="member-count" id="member-count">Loading team…</span>
+            </div>
+
+            <div class="team-panel">
+                <div class="panel-heading">
+                    <span>MEMBER</span>
+                    <span>AVAILABILITY</span>
+                </div>
+                <div id="team-list" class="team-list" aria-live="polite">
+                    <div class="loading-state"><span class="loader"></span> Loading team members…</div>
+                </div>
+            </div>
+            <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <footer class="footer">
+            <span>© 2026 Teamspace</span>
+            <span><span class="live-dot"></span> Availability updates are saved automatically</span>
+        </footer>
+    </main>
+</body>
+</html>
